@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Moharesu Online English Tutorial - Learn English online with professional teachers.">
+    <title>Moharesu Online English Tutorial</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        header { background-color: #4CAF50; color: white; padding: 20px; text-align: center; }
+        nav { background: #333; padding: 10px; display: flex; justify-content: center; flex-wrap: wrap; }
+        nav a { color: white; margin: 5px 15px; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        section { padding: 20px; }
+        footer { background: #333; color: white; text-align: center; padding: 10px; }
+        .hero { background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center center; background-size: cover; height: 400px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2em; text-align: center; padding: 20px; }
+        .services { display: flex; gap: 20px; flex-wrap: wrap; }
+        .service { flex: 1; background: #f4f4f4; padding: 20px; border-radius: 8px; }
+        form input, form textarea, form select, form button { width: 100%; padding: 10px; margin: 5px 0; }
+        @media(max-width: 768px) {
+            .services { flex-direction: column; }
+        }
+        .confirmation { display: none; background: #d4edda; color: #155724; padding: 15px; margin-top: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Moharesu Online English Tutorial</h1>
+    <p>Master English anytime, anywhere with expert tutors</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#booking">Booking</a>
+</nav>
+
+<section class="hero" id="home">
+    Welcome to Moharesu Online English Tutorial
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="services">
+        <div class="service">
+            <h3>General English</h3>
+            <p>Improve your speaking, writing, listening, and reading skills with our flexible online lessons.</p>
+        </div>
+        <div class="service">
+            <h3>Business English</h3>
+            <p>Enhance your professional English for meetings, presentations, and negotiations.</p>
+        </div>
+        <div class="service">
+            <h3>IELTS/TOEFL Preparation</h3>
+            <p>Get ready for your English exams with targeted preparation and expert guidance.</p>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>Moharesu Online English Tutorial is dedicated to helping learners worldwide improve their English skills through high-quality lessons, flexible schedules, and experienced instructors.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: info@moharesu.com</p>
+    <p>Phone: +63 912 345 6789</p>
+    <form id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+        <div class="confirmation" id="contactConfirmation">Thank you! Your message has been sent successfully.</div>
+    </form>
+</section>
+
+<section id="booking">
+    <h2>Book a Lesson</h2>
+    <form id="bookingForm">
+        <input type="text" name="fullName" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <label for="lesson-type">Select Lesson Type:</label>
+        <select id="lesson-type" name="lessonType" required>
+            <option value="general">General English</option>
+            <option value="business">Business English</option>
+            <option value="ielts">IELTS/TOEFL Preparation</option>
+        </select>
+        <label for="date">Preferred Date:</label>
+        <input type="date" id="date" name="date" required>
+        <label for="time">Preferred Time:</label>
+        <input type="time" id="time" name="time" required>
+        <button type="submit">Book Now</button>
+        <div class="confirmation" id="bookingConfirmation">Thank you! Your booking has been received. We'll confirm shortly.</div>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Moharesu Online English Tutorial. All rights reserved.</p>
+</footer>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('contactConfirmation').style.display = 'block';
+        this.reset();
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('bookingConfirmation').style.display = 'block';
+
+        // Google Calendar integration (basic link)
+        const formData = new FormData(this);
+        const date = formData.get('date').replace(/-/g, '');
+        const time = formData.get('time').replace(/:/g, '') + '00';
+        const lessonType = formData.get('lessonType');
+        const name = formData.get('fullName');
+
+        const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('English Lesson - ' + lessonType)}&dates=${date}T${time}/${date}T${time}&details=${encodeURIComponent('Student: ' + name)}&sf=true&output=xml`;
+
+        window.open(calendarUrl, '_blank');
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
